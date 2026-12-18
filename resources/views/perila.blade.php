@@ -96,7 +96,7 @@
             </div>
         </section>
 
-        <section class="perila-types" aria-label="Виды перил" hidden>
+        <section class="perila-types" aria-label="Виды перил">
             <div class="_container">
                 <h2 class="perila-types__title title">Виды перил</h2>
                 <div class="perila-types__grid">
