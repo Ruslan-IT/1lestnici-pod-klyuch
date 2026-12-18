@@ -35,12 +35,12 @@ return [
 
     'types' => [
         [
-            'title' => 'Ограждения для улицы',
+            'title' => 'Перила для улицы',
             'image' => 'street.jpg',
             'anchor' => 'street-railings',
         ],
         [
-            'title' => 'Ограждения для дома',
+            'title' => 'Перила для дома',
             'image' => 'home.jpg',
             'anchor' => 'home-railings',
         ],
