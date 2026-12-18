@@ -86,7 +86,7 @@
                             <a class="menu__list-link <? if($pages === 'деревянные лестницы') echo 'active' ?>" href="{{ route('wood', ['city' => $city->id]) }}">Деревянные лестницы  </a>
                         </li>
                         <li class="menu__list-item" >
-                            <a class="menu__list-link <? if($pages === '') echo 'active' ?>" href="{{ route('otdelka', ['city' => $city->id]) }}">Ограждения и перила    </a>
+                            <a class="menu__list-link <? if($pages === 'ограждения и перила') echo 'active' ?>" href="{{ route('perila', ['city' => $city->id]) }}">Ограждения и перила    </a>
                         </li>
                         <li class="menu__list-item" >
                             <a class="menu__list-link <? if($pages === 'винтовые лестницы') echo 'active' ?>" href="{{ route('spiral', ['city' => $city->id]) }}">Винтовая лестница  </a>

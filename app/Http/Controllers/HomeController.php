@@ -320,6 +320,48 @@ class HomeController extends Controller
         return view('mezzaninearea', compact('cities'), ['pages' => $page] );
     }
 
+    public function perila(Request $request)
+    {
+        $cities = City::all()->sortBy('name');
+        $page = 'ограждения и перила';
+
+        return view('perila', [
+            'cities' => $cities,
+            'pages' => $page,
+            'perilaSections' => config('perila.sections'),
+            'perilaProducts' => config('perila.products'),
+            'perilaTypes' => config('perila.types'),
+            'perilaReviews' => config('perila.reviews'),
+            'perilaMontage' => config('perila.montage'),
+        ]);
+    }
+
+    public function perilaItem($id)
+    {
+        $id = (int) $id;
+        $product = \App\Support\PerilaCatalog::product($id);
+        if (!$product) {
+            abort(404);
+        }
+
+        $images = \App\Support\PerilaCatalog::productImages($id);
+        if (empty($images)) {
+            abort(404);
+        }
+
+        $cities = City::all()->sortBy('name');
+        $page = 'ограждения и перила';
+
+        return view('perila-item', [
+            'id' => $id,
+            'title' => $product['title'],
+            'price' => $product['price'],
+            'images' => $images,
+            'cities' => $cities,
+            'pages' => $page,
+        ]);
+    }
+
     public function otkat(Request $request)
     {
         $cities = City::all()->sortBy('name');

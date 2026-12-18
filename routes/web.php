@@ -23,6 +23,10 @@ Route::get('/fire/{id}', [\App\Http\Controllers\HomeController::class, 'fireItem
 Route::get('/spiral', [\App\Http\Controllers\HomeController::class, 'spiral'])->name('spiral');
 Route::get('/floating', [\App\Http\Controllers\HomeController::class, 'floating'])->name('floating');
 Route::get('/mezzaninearea', [\App\Http\Controllers\HomeController::class, 'mezzaninearea'])->name('mezzaninearea');
+Route::get('/perila', [\App\Http\Controllers\HomeController::class, 'perila'])->name('perila');
+Route::get('/perila/{id}', [\App\Http\Controllers\HomeController::class, 'perilaItem'])
+    ->whereNumber('id')
+    ->name('perila.item');
 
 Route::get('/otkat', [\App\Http\Controllers\HomeController::class, 'otkat'])->name('otkat');
 Route::get('/fence', [\App\Http\Controllers\HomeController::class, 'fence'])->name('fence');
