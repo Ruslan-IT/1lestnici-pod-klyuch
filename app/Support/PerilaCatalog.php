@@ -7,13 +7,22 @@ class PerilaCatalog
     public static function products(): array
     {
         $products = config('perila.products', []);
-        $displayPrice = (string) config('perila.price_display', 'от 9 000 р. м/п');
 
         foreach ($products as $id => $product) {
-            $products[$id]['price'] = $displayPrice;
+            $products[$id]['price'] = self::formatPrice((string) ($product['price'] ?? ''));
         }
 
         return $products;
+    }
+
+    public static function formatPrice(string $price): string
+    {
+        $price = trim($price);
+        if ($price === '') {
+            return $price;
+        }
+
+        return (string) preg_replace('/\s*руб\.?\s*$/u', ' р. м/п', $price);
     }
 
     public static function product(int $id): ?array
