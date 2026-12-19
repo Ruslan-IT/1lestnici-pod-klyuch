@@ -22,3 +22,9 @@
     RewriteCond %{HTTP_HOST} ^www\.(.*)$
     RewriteRule ^(.*)$ http://%1/$1 [L,R=301]
 </IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(?:jpg|jpeg|png|gif|webp|svg|css|js|woff2?|ico)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>

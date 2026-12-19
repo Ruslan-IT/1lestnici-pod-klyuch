@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'price_display' => 'от 9 000 р. м/п',
+
     'reviews' => [
         [
             'title' => 'Отзыв от Любови Николаевны',
@@ -23,7 +25,6 @@ return [
     'montage' => [
         'https://rutube.ru/video/private/d40db3793c0e476a769beef7c847deda/?p=psMeaTyHIiEbhGcTzOZBxg',
         'https://rutube.ru/video/private/acb6a13fb1b4c45566caa701213d7d51/?p=cZSECBAxOkJKDTKR4L5lag',
-        'https://rutube.ru/video/acb6a13fb1b4c45566caa701213d7d51/',
         'https://rutube.ru/video/private/d4257264b1dbf46b08e19df8d2e05ce6/?p=GY8-9L39TzAZyBLfujGisA',
         'https://rutube.ru/video/cbf047853841b6db3645a112f5f85c4d/',
         'https://rutube.ru/video/private/21d4048ce7f4a54527f61a93de054b4e/?p=nl2cYGDlc__Caam_niKMTw',

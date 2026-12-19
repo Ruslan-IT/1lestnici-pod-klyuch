@@ -5,6 +5,8 @@
 }
 
 .hero--perila .hero__headers {
+    align-self: flex-start;
+    height: auto;
     padding: 1.25rem 1.5rem 1.375rem;
     border-radius: 1rem;
     background-color: rgba(255, 255, 255, 0.72);
@@ -62,16 +64,18 @@
     object-position: center;
 }
 
-.perila-photo__logo {
+.perila-photo::after {
+    content: "";
     position: absolute;
     left: 50%;
     top: 50%;
     width: min(42%, 14rem);
-    height: auto;
+    aspect-ratio: 500 / 76;
     transform: translate(-50%, -50%);
     opacity: 0.42;
     pointer-events: none;
     user-select: none;
+    background: url("../images/perila/logo-watermark.png") center / contain no-repeat;
 }
 
 .perila-types {
@@ -157,6 +161,49 @@
     border: 0;
     display: block;
     margin: 0;
+}
+
+.perila-videos__play {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: #111;
+    cursor: pointer;
+}
+
+.perila-videos__poster {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.perila-videos__play-icon {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 4.25rem;
+    height: 3rem;
+    border-radius: 0.85rem;
+    background: #00a1e7;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0.35rem 1rem rgba(0, 0, 0, 0.28);
+}
+
+.perila-videos__play-icon::after {
+    content: "";
+    position: absolute;
+    left: 54%;
+    top: 50%;
+    border-style: solid;
+    border-width: 0.55rem 0 0.55rem 0.9rem;
+    border-color: transparent transparent transparent #fff;
+    transform: translate(-50%, -50%);
 }
 
 .perila-videos__caption {
@@ -269,7 +316,7 @@
     border-color: #F4733B;
 }
 
-.perila-product__thumb .perila-photo__logo {
+.perila-product__thumb .perila-photo::after {
     width: min(70%, 2.5rem);
     opacity: 0.35;
 }

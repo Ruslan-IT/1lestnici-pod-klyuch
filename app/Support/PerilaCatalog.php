@@ -6,7 +6,14 @@ class PerilaCatalog
 {
     public static function products(): array
     {
-        return config('perila.products', []);
+        $products = config('perila.products', []);
+        $displayPrice = (string) config('perila.price_display', 'от 9 000 р. м/п');
+
+        foreach ($products as $id => $product) {
+            $products[$id]['price'] = $displayPrice;
+        }
+
+        return $products;
     }
 
     public static function product(int $id): ?array
@@ -93,6 +100,54 @@ class PerilaCatalog
         }
 
         return $images;
+    }
+
+    public static function optimized(string $relative, string $variant = 'large'): string
+    {
+        $relative = ltrim(str_replace('\\', '/', $relative), '/');
+        if ($relative === '' || !str_starts_with($relative, 'images/perila/') || str_contains($relative, '/opt/')) {
+            return $relative;
+        }
+
+        if (!in_array($variant, ['card', 'thumb', 'large'], true)) {
+            $variant = 'large';
+        }
+
+        $webp = preg_replace('#^images/perila/#', 'images/perila/opt/' . $variant . '/', $relative);
+        $webp = preg_replace('/\.[^.]+$/', '.webp', (string) $webp);
+
+        $originalPath = public_path($relative);
+        $optimizedPath = public_path($webp);
+        if (!is_file($optimizedPath)) {
+            return $relative;
+        }
+
+        if (is_file($originalPath) && filesize($optimizedPath) >= filesize($originalPath)) {
+            return $relative;
+        }
+
+        return $webp;
+    }
+
+    public static function rutubeId(string $url): ?string
+    {
+        if (!preg_match('#rutube\.ru/(?:video(?:/private)?|play/embed)/([a-f0-9]+)#i', trim($url), $match)) {
+            return null;
+        }
+
+        return strtolower($match[1]);
+    }
+
+    public static function rutubePoster(string $url): ?string
+    {
+        $id = self::rutubeId($url);
+        if (!$id) {
+            return null;
+        }
+
+        $relative = 'images/perila/video/' . $id . '.webp';
+
+        return is_file(public_path($relative)) ? $relative : null;
     }
 
     public static function rutubeEmbed(string $url): ?string

@@ -329,7 +329,7 @@ class HomeController extends Controller
             'cities' => $cities,
             'pages' => $page,
             'perilaSections' => config('perila.sections'),
-            'perilaProducts' => config('perila.products'),
+            'perilaProducts' => \App\Support\PerilaCatalog::products(),
             'perilaTypes' => config('perila.types'),
             'perilaReviews' => config('perila.reviews'),
             'perilaMontage' => config('perila.montage'),

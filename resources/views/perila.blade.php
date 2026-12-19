@@ -2,7 +2,7 @@
 
 @section('content')
     <main class="main">
-        <section class="hero hero--perila" style="background-image: url('{{ asset('images/perila/page/hero.jpg') }}');">
+        <section class="hero hero--perila" style="background-image: url('{{ asset(\App\Support\PerilaCatalog::optimized('images/perila/page/hero.jpg', 'large')) }}');">
             <div class="_container">
                 <div class="hero__inner">
                     <div class="hero__headers">
@@ -12,7 +12,7 @@
 
 
                             <br>От 15 000р. м.кв. <br>
-                            Минимальная заявка от 300 000  р.</p>
+                            Минимальная заявка от 70 000  р.</p>
                     </div>
                     <div class="hero__form">
                         <h4 class="hero__form-title">Бесплатная консультация специалиста
@@ -83,7 +83,7 @@
                     </div>
                     <div class="about__box">
                         @include('includes.perila-photo', [
-                            'src' => asset('images/perila/page/about.jpg'),
+                            'src' => asset(\App\Support\PerilaCatalog::optimized('images/perila/page/about.jpg', 'card')),
                             'alt' => 'Владимир Баженов',
                             'class' => 'about__box-img',
                         ])
@@ -105,7 +105,7 @@
                             <a class="perila-types__link" href="#{{ $type['anchor'] }}">
                                 <span class="perila-types__frame">
                                     @include('includes.perila-photo', [
-                                        'src' => asset('images/perila/types/' . $type['image']),
+                                        'src' => asset(\App\Support\PerilaCatalog::optimized('images/perila/types/' . $type['image'], 'card')),
                                         'alt' => $type['title'],
                                     ])
                                 </span>
@@ -122,13 +122,25 @@
                 <h2 class="perila-videos__title title">Видеоотзывы от заказчиков</h2>
                 <div class="perila-videos__grid">
                     @foreach ($perilaReviews as $review)
-                        @php $embed = \App\Support\PerilaCatalog::rutubeEmbed($review['url']); @endphp
+                        @php
+                            $embed = \App\Support\PerilaCatalog::rutubeEmbed($review['url']);
+                            $poster = \App\Support\PerilaCatalog::rutubePoster($review['url']);
+                            $playSrc = $embed ? $embed . (str_contains($embed, '?') ? '&' : '?') . 'autoplay=true' : null;
+                        @endphp
                         <div class="perila-videos__item">
                             <div class="perila-videos__frame">
-                                @if ($embed)
-                                    <iframe src="{{ $embed }}" title="{{ $review['title'] }}" loading="lazy"
-                                            allow="fullscreen; picture-in-picture" allowfullscreen
-                                            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                                @if ($playSrc)
+                                    <button class="perila-videos__play" type="button"
+                                            data-embed="{{ $playSrc }}"
+                                            data-title="{{ $review['title'] }}"
+                                            aria-label="Смотреть: {{ $review['title'] }}">
+                                        @if ($poster)
+                                            <img class="perila-videos__poster" src="{{ asset($poster) }}"
+                                                 alt="{{ $review['title'] }}" width="640" height="360"
+                                                 loading="lazy" decoding="async">
+                                        @endif
+                                        <span class="perila-videos__play-icon" aria-hidden="true"></span>
+                                    </button>
                                 @endif
                             </div>
                             <p class="perila-videos__caption">{{ $review['title'] }}</p>
@@ -143,16 +155,29 @@
                 <h2 class="perila-videos__title title">Видео монтажей с ограждениями вживую</h2>
                 <div class="perila-videos__grid">
                     @foreach ($perilaMontage as $index => $montageUrl)
-                        @php $embed = \App\Support\PerilaCatalog::rutubeEmbed($montageUrl); @endphp
+                        @php
+                            $embed = \App\Support\PerilaCatalog::rutubeEmbed($montageUrl);
+                            $poster = \App\Support\PerilaCatalog::rutubePoster($montageUrl);
+                            $playSrc = $embed ? $embed . (str_contains($embed, '?') ? '&' : '?') . 'autoplay=true' : null;
+                            $montageTitle = 'Видео монтажа ' . ($index + 1);
+                        @endphp
                         <div class="perila-videos__item">
                             <div class="perila-videos__frame">
-                                @if ($embed)
-                                    <iframe src="{{ $embed }}" title="Видео монтажа {{ $index + 1 }}" loading="lazy"
-                                            allow="fullscreen; picture-in-picture" allowfullscreen
-                                            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                                @if ($playSrc)
+                                    <button class="perila-videos__play" type="button"
+                                            data-embed="{{ $playSrc }}"
+                                            data-title="{{ $montageTitle }}"
+                                            aria-label="Смотреть: {{ $montageTitle }}">
+                                        @if ($poster)
+                                            <img class="perila-videos__poster" src="{{ asset($poster) }}"
+                                                 alt="{{ $montageTitle }}" width="640" height="360"
+                                                 loading="lazy" decoding="async">
+                                        @endif
+                                        <span class="perila-videos__play-icon" aria-hidden="true"></span>
+                                    </button>
                                 @endif
                             </div>
-                            <p class="perila-videos__caption">Видео монтажа {{ $index + 1 }}</p>
+                            <p class="perila-videos__caption">{{ $montageTitle }}</p>
                         </div>
                     @endforeach
                 </div>
@@ -175,7 +200,7 @@
                                         <a class="perila-card__link" href="{{ route('perila.item', ['id' => $productId, 'city' => $city->id]) }}">
                                             <span class="perila-card__frame">
                                                 @include('includes.perila-photo', [
-                                                    'src' => asset($image),
+                                                    'src' => asset(\App\Support\PerilaCatalog::optimized($image, 'card')),
                                                     'alt' => $product['title'],
                                                 ])
                                             </span>
@@ -222,7 +247,7 @@
 
         <section id="contacts" class="request request--perila">
             <div class="_container">
-                <div class="request__inner" style="background-image: url('{{ asset('images/perila/page/request.jpg') }}');">
+                <div class="request__inner" style="background-image: url('{{ asset(\App\Support\PerilaCatalog::optimized('images/perila/page/request.jpg', 'large')) }}');">
                     <div class="request__info">
                         <h3 class="request__info-title">Оставьте заявку на бесплатную консультацию <span>и предварительный расчет</span></h3>
                         <span class="request__info-desc">Или напишите нам на Telegram</span>

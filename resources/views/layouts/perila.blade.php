@@ -17,7 +17,7 @@
     <meta property="og:description" content="Ограждения и перила на заказ. Телефон - 8(950)-617-54-00">
 
     @include('includes.head')
-    <link rel="stylesheet" href="{{ asset('css/perila.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/perila.css') }}?v=7">
 </head>
 <body>
 <div class="wrapper">
@@ -60,6 +60,25 @@
             new ResizeObserver(scheduleSync).observe(frame);
         });
     }
+
+    document.addEventListener('click', function (event) {
+        var button = event.target.closest('.perila-videos__play');
+        if (!button) return;
+        var frame = button.closest('.perila-videos__frame');
+        var src = button.getAttribute('data-embed');
+        if (!frame || !src || frame.querySelector('iframe')) return;
+
+        var iframe = document.createElement('iframe');
+        iframe.className = 'perila-videos__media';
+        iframe.src = src;
+        iframe.title = button.getAttribute('data-title') || 'Видео';
+        iframe.setAttribute('allow', 'clipboard-write; autoplay; fullscreen; picture-in-picture');
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.innerHTML = '';
+        frame.appendChild(iframe);
+        syncPerilaVideos();
+    });
 })();
 </script>
 </body>

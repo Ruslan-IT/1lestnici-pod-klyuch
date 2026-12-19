@@ -8,9 +8,11 @@
                     <div class="perila-product__gallery">
                         <div class="perila-product__main" id="perila-main" role="button" tabindex="0" aria-label="Открыть галерею">
                             @include('includes.perila-photo', [
-                                'src' => asset($images[0]),
+                                'src' => asset(\App\Support\PerilaCatalog::optimized($images[0], 'large')),
                                 'alt' => $title,
                                 'class' => 'perila-product__main-photo',
+                                'loading' => 'eager',
+                                'priority' => 'high',
                             ])
                         </div>
                         @if (count($images) > 1)
@@ -19,10 +21,10 @@
                                     <button class="perila-product__thumb {{ $index === 0 ? 'is-active' : '' }}"
                                             type="button"
                                             data-index="{{ $index }}"
-                                            data-full-src="{{ asset($image) }}"
+                                            data-full-src="{{ asset(\App\Support\PerilaCatalog::optimized($image, 'large')) }}"
                                             aria-label="Фото {{ $index + 1 }}">
                                         @include('includes.perila-photo', [
-                                            'src' => asset($image),
+                                            'src' => asset(\App\Support\PerilaCatalog::optimized($image, 'thumb')),
                                             'alt' => $title . ' фото ' . ($index + 1),
                                         ])
                                     </button>
@@ -74,7 +76,7 @@
             }
             galleryRoot.dataset.perilaGalleryBound = '1';
 
-            const images = @json(collect($images)->map(fn ($img) => asset($img))->values());
+            const images = @json(collect($images)->map(fn ($img) => asset(\App\Support\PerilaCatalog::optimized($img, 'large')))->values());
             let currentIndex = 0;
             const mainImg = document.querySelector('#perila-main .perila-photo__image');
             const thumbs = Array.prototype.slice.call(document.querySelectorAll('.perila-product__thumb'));
