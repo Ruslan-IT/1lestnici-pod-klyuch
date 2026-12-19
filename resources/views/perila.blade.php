@@ -8,6 +8,7 @@
                     <div class="hero__headers">
                         <h1 class="hero__headers-title">Ограждения перила</h1>
                         <h2 class="hero__headers-subtitle">на&nbsp;заказ в&nbsp;{{ $city->nominative_name }}</h2>
+                        <br>
                         <p class="hero__headers-subtitle-p">Минимальная заявка от 70 000 р.</p>
                     </div>
                     <div class="hero__form">
