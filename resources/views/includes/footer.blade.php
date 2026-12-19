@@ -84,7 +84,7 @@
 
 
 
-<a class="header__info-link phone__link-media" href="tel:{{ $city->citySetting->phone_number1_link }}">📞 Позвонить</a>
+<a class="header__info-link phone__link-media" href="tel:+79506175400">📞 8(950) 617-54-00</a>
 <script src="/js/jquery-3.7.1.min.js"></script>
 <script src="/js/slick.min.js"></script>
 <script src="/js/fancybox.umd.js"></script>
